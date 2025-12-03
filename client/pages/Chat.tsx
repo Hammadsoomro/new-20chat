@@ -67,6 +67,39 @@ export default function Chat() {
     scrollToBottom();
   }, [messages]);
 
+  // Request notification permission on mount
+  useEffect(() => {
+    if ("Notification" in window) {
+      if (Notification.permission === "granted") {
+        setNotificationsEnabled(true);
+      } else if (Notification.permission !== "denied") {
+        Notification.requestPermission().then((permission) => {
+          if (permission === "granted") {
+            setNotificationsEnabled(true);
+            toast.success("Desktop notifications enabled!");
+          }
+        });
+      }
+    }
+  }, []);
+
+  const showDesktopNotification = (senderName: string, messageContent: string) => {
+    if ("Notification" in window && Notification.permission === "granted") {
+      const notification = new Notification("New Message", {
+        body: `${senderName}: ${messageContent}`,
+        icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='2'><path d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/></svg>",
+        badge: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%233b82f6'><circle cx='12' cy='12' r='10'/></svg>",
+        tag: "message-notification",
+        requireInteraction: false,
+      });
+
+      notification.onclick = () => {
+        window.focus();
+        notification.close();
+      };
+    }
+  };
+
   useEffect(() => {
     const loadContacts = async () => {
       try {
