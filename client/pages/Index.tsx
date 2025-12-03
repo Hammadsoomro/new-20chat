@@ -113,14 +113,15 @@ export default function Index() {
       }
 
       const data = await response.json();
-      const { login: loginFn } = useAuth();
 
       localStorage.setItem("token", data.token);
       localStorage.setItem("user", JSON.stringify(data.user));
       toast.success("Team created successfully! You are now logged in as admin.");
 
       // Redirect to dashboard
-      window.location.href = "/";
+      setTimeout(() => {
+        window.location.href = "/";
+      }, 1000);
     } catch (error) {
       const errMsg = error instanceof Error ? error.message : "Initialization failed";
       toast.error(errMsg);
