@@ -11,7 +11,9 @@ import { MessageCircle } from "lucide-react";
 export default function Index() {
   const { login, signup } = useAuth();
   const [isLoading, setIsLoading] = useState(false);
-  const [activeTab, setActiveTab] = useState<"login" | "signup" | "initialize">("login");
+  const [activeTab, setActiveTab] = useState<"login" | "signup" | "initialize">(
+    "login",
+  );
 
   const [loginData, setLoginData] = useState({ email: "", password: "" });
   const [signupData, setSignupData] = useState({
@@ -89,7 +91,12 @@ export default function Index() {
       return;
     }
 
-    if (!initData.teamName || !initData.adminName || !initData.adminEmail || !initData.adminPassword) {
+    if (
+      !initData.teamName ||
+      !initData.adminName ||
+      !initData.adminEmail ||
+      !initData.adminPassword
+    ) {
       toast.error("All fields are required");
       return;
     }
@@ -115,14 +122,17 @@ export default function Index() {
 
       localStorage.setItem("token", data.token);
       localStorage.setItem("user", JSON.stringify(data.user));
-      toast.success("Team created successfully! You are now logged in as admin.");
+      toast.success(
+        "Team created successfully! You are now logged in as admin.",
+      );
 
       // Redirect to dashboard
       setTimeout(() => {
         window.location.href = "/";
       }, 1000);
     } catch (error) {
-      const errMsg = error instanceof Error ? error.message : "Initialization failed";
+      const errMsg =
+        error instanceof Error ? error.message : "Initialization failed";
       toast.error(errMsg);
       console.error(error);
     } finally {
@@ -216,7 +226,9 @@ export default function Index() {
         <Card className="w-full max-w-md mx-auto p-8 shadow-2xl">
           <Tabs
             value={activeTab}
-            onValueChange={(v) => setActiveTab(v as "login" | "signup" | "initialize")}
+            onValueChange={(v) =>
+              setActiveTab(v as "login" | "signup" | "initialize")
+            }
           >
             <TabsList className="grid w-full grid-cols-3 mb-8">
               <TabsTrigger value="login">Login</TabsTrigger>
@@ -346,7 +358,10 @@ export default function Index() {
               <form onSubmit={handleInitialize} className="space-y-4">
                 <div className="bg-green-50 border border-green-200 rounded-lg p-3 text-sm text-green-800 mb-4">
                   <p className="font-semibold mb-1">Create Your First Team</p>
-                  <p>Set up your workspace by creating the first team and admin account.</p>
+                  <p>
+                    Set up your workspace by creating the first team and admin
+                    account.
+                  </p>
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="team-name">Team Name</Label>
@@ -395,7 +410,10 @@ export default function Index() {
                     placeholder="••••••••"
                     value={initData.adminPassword}
                     onChange={(e) =>
-                      setInitData({ ...initData, adminPassword: e.target.value })
+                      setInitData({
+                        ...initData,
+                        adminPassword: e.target.value,
+                      })
                     }
                     required
                   />

@@ -52,7 +52,8 @@ export const signup: RequestHandler = async (req, res) => {
     });
   } catch (error) {
     console.error("Signup error:", error);
-    const errorMessage = error instanceof Error ? error.message : "Signup failed";
+    const errorMessage =
+      error instanceof Error ? error.message : "Signup failed";
     res.status(500).json({ error: errorMessage });
   }
 };
@@ -100,7 +101,8 @@ export const initializeTeam: RequestHandler = async (req, res) => {
 
     if (!teamName || !adminName || !adminEmail || !adminPassword) {
       return res.status(400).json({
-        error: "Missing required fields: teamName, adminName, adminEmail, adminPassword",
+        error:
+          "Missing required fields: teamName, adminName, adminEmail, adminPassword",
       });
     }
 

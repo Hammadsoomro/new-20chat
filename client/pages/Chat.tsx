@@ -72,12 +72,17 @@ export default function Chat() {
   // Request notification permission on mount
   useEffect(() => {
     if ("Notification" in window) {
-      console.log("Notification API available. Current permission:", Notification.permission);
+      console.log(
+        "Notification API available. Current permission:",
+        Notification.permission,
+      );
       if (Notification.permission === "granted") {
         setNotificationsEnabled(true);
         console.log("Notifications already granted");
       } else if (Notification.permission === "default") {
-        console.log("Notification permission is default, not requesting automatically");
+        console.log(
+          "Notification permission is default, not requesting automatically",
+        );
       } else if (Notification.permission === "denied") {
         console.log("Notifications are denied by user");
       }
@@ -86,18 +91,24 @@ export default function Chat() {
     }
   }, []);
 
-  const showDesktopNotification = (senderName: string, messageContent: string) => {
+  const showDesktopNotification = (
+    senderName: string,
+    messageContent: string,
+  ) => {
     if ("Notification" in window) {
       console.log("Checking notification permission:", Notification.permission);
       if (Notification.permission === "granted") {
         try {
-          const notification = new Notification("New Message from " + senderName, {
-            body: messageContent,
-            icon: "/placeholder.svg",
-            badge: "/placeholder.svg",
-            tag: "message-notification",
-            requireInteraction: false,
-          });
+          const notification = new Notification(
+            "New Message from " + senderName,
+            {
+              body: messageContent,
+              icon: "/placeholder.svg",
+              badge: "/placeholder.svg",
+              tag: "message-notification",
+              requireInteraction: false,
+            },
+          );
 
           notification.onclick = () => {
             console.log("Notification clicked");
@@ -114,7 +125,10 @@ export default function Chat() {
           console.error("Failed to create notification:", error);
         }
       } else {
-        console.log("Notification permission not granted:", Notification.permission);
+        console.log(
+          "Notification permission not granted:",
+          Notification.permission,
+        );
       }
     } else {
       console.log("Notification API not available");
@@ -162,26 +176,33 @@ export default function Chat() {
           [message.senderId]: (prev[message.senderId] || 0) + 1,
         }));
         playNotificationSound();
-        toast.custom((t) => (
-          <div className="bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-lg shadow-2xl p-4 flex items-center gap-3 animate-in slide-in-from-top">
-            <div className="bg-white bg-opacity-20 rounded-full p-2">
-              <MessageCircle className="w-5 h-5" />
+        toast.custom(
+          (t) => (
+            <div className="bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-lg shadow-2xl p-4 flex items-center gap-3 animate-in slide-in-from-top">
+              <div className="bg-white bg-opacity-20 rounded-full p-2">
+                <MessageCircle className="w-5 h-5" />
+              </div>
+              <div className="flex-1">
+                <p className="font-semibold">
+                  {message.senderName || "New Message"}
+                </p>
+                <p className="text-sm text-blue-100 truncate">
+                  {message.content}
+                </p>
+              </div>
+              <button
+                onClick={() => toast.dismiss(t)}
+                className="text-blue-200 hover:text-white transition"
+              >
+                ✕
+              </button>
             </div>
-            <div className="flex-1">
-              <p className="font-semibold">{message.senderName || "New Message"}</p>
-              <p className="text-sm text-blue-100 truncate">{message.content}</p>
-            </div>
-            <button
-              onClick={() => toast.dismiss(t)}
-              className="text-blue-200 hover:text-white transition"
-            >
-              ✕
-            </button>
-          </div>
-        ), {
-          duration: 4000,
-          position: "top-center",
-        });
+          ),
+          {
+            duration: 4000,
+            position: "top-center",
+          },
+        );
       }
     });
 
@@ -292,7 +313,8 @@ export default function Chat() {
                 }`}
                 title="Toggle desktop notifications"
               >
-                {notificationsEnabled || Notification.permission === "granted" ? (
+                {notificationsEnabled ||
+                Notification.permission === "granted" ? (
                   <Bell className="w-5 h-5" />
                 ) : (
                   <BellOff className="w-5 h-5" />
