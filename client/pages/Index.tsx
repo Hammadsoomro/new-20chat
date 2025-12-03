@@ -21,6 +21,13 @@ export default function Index() {
     confirmPassword: "",
     teamId: "",
   });
+  const [initData, setInitData] = useState({
+    teamName: "",
+    adminName: "",
+    adminEmail: "",
+    adminPassword: "",
+    confirmPassword: "",
+  });
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
