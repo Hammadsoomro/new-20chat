@@ -182,6 +182,10 @@ export default function Index() {
 
             <TabsContent value="signup">
               <form onSubmit={handleSignup} className="space-y-4">
+                <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 text-sm text-blue-800 mb-4">
+                  <p className="font-semibold mb-1">Joining an existing team?</p>
+                  <p>Your team admin will provide you with a Team ID. Paste it below to join.</p>
+                </div>
                 <div className="space-y-2">
                   <Label htmlFor="signup-name">Full Name</Label>
                   <Input
@@ -205,11 +209,12 @@ export default function Index() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="team-id">Team ID (from your admin)</Label>
+                  <Label htmlFor="team-id">Team ID</Label>
                   <Input
                     id="team-id"
                     type="text"
-                    placeholder="Ask your team admin for this"
+                    placeholder="Paste your team ID here"
+                    onChange={(e) => setSignupData({ ...signupData, teamId: e.target.value })}
                     required
                   />
                 </div>
@@ -238,7 +243,7 @@ export default function Index() {
                   />
                 </div>
                 <Button type="submit" className="w-full" disabled={isLoading}>
-                  {isLoading ? "Signing up..." : "Sign Up"}
+                  {isLoading ? "Signing up..." : "Join Team"}
                 </Button>
               </form>
             </TabsContent>
