@@ -126,6 +126,12 @@ export default function Chat() {
     if (!socket || !user) return;
 
     socket.on("new_message", (message: ChatMessage) => {
+      // Show desktop notification regardless of focused tab
+      showDesktopNotification(
+        message.senderName || "Team Member",
+        message.content,
+      );
+
       if (selectedContact && message.senderId === selectedContact._id) {
         setMessages((prev) => [...prev, message]);
         playNotificationSound();
