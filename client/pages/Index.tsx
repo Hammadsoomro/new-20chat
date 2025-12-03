@@ -341,6 +341,86 @@ export default function Index() {
                 </Button>
               </form>
             </TabsContent>
+
+            <TabsContent value="initialize">
+              <form onSubmit={handleInitialize} className="space-y-4">
+                <div className="bg-green-50 border border-green-200 rounded-lg p-3 text-sm text-green-800 mb-4">
+                  <p className="font-semibold mb-1">Create Your First Team</p>
+                  <p>Set up your workspace by creating the first team and admin account.</p>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="team-name">Team Name</Label>
+                  <Input
+                    id="team-name"
+                    type="text"
+                    placeholder="Your Team Name"
+                    value={initData.teamName}
+                    onChange={(e) =>
+                      setInitData({ ...initData, teamName: e.target.value })
+                    }
+                    required
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="admin-name">Full Name</Label>
+                  <Input
+                    id="admin-name"
+                    type="text"
+                    placeholder="John Doe"
+                    value={initData.adminName}
+                    onChange={(e) =>
+                      setInitData({ ...initData, adminName: e.target.value })
+                    }
+                    required
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="admin-email">Email</Label>
+                  <Input
+                    id="admin-email"
+                    type="email"
+                    placeholder="admin@example.com"
+                    value={initData.adminEmail}
+                    onChange={(e) =>
+                      setInitData({ ...initData, adminEmail: e.target.value })
+                    }
+                    required
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="init-password">Password</Label>
+                  <Input
+                    id="init-password"
+                    type="password"
+                    placeholder="••••••••"
+                    value={initData.adminPassword}
+                    onChange={(e) =>
+                      setInitData({ ...initData, adminPassword: e.target.value })
+                    }
+                    required
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="init-confirm">Confirm Password</Label>
+                  <Input
+                    id="init-confirm"
+                    type="password"
+                    placeholder="••••••••"
+                    value={initData.confirmPassword}
+                    onChange={(e) =>
+                      setInitData({
+                        ...initData,
+                        confirmPassword: e.target.value,
+                      })
+                    }
+                    required
+                  />
+                </div>
+                <Button type="submit" className="w-full" disabled={isLoading}>
+                  {isLoading ? "Creating Team..." : "Create Team"}
+                </Button>
+              </form>
+            </TabsContent>
           </Tabs>
 
           <p className="text-center text-sm text-gray-600 mt-6">
