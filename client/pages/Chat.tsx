@@ -241,9 +241,14 @@ export default function Chat() {
                     )}
                   </div>
                   {unreadCounts[contact._id] > 0 && (
-                    <Badge className="ml-2 bg-red-500">
-                      {unreadCounts[contact._id]}
-                    </Badge>
+                    <div className="ml-2 flex items-center justify-center">
+                      <div className="relative">
+                        <div className="absolute inset-0 bg-red-500 rounded-full animate-pulse"></div>
+                        <Badge className="relative ml-2 bg-red-500 text-white font-bold shadow-lg">
+                          {unreadCounts[contact._id]}
+                        </Badge>
+                      </div>
+                    </div>
                   )}
                 </button>
               ))
