@@ -52,7 +52,8 @@ export const signup: RequestHandler = async (req, res) => {
     });
   } catch (error) {
     console.error("Signup error:", error);
-    res.status(500).json({ error: "Signup failed" });
+    const errorMessage = error instanceof Error ? error.message : "Signup failed";
+    res.status(500).json({ error: errorMessage });
   }
 };
 
