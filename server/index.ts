@@ -119,6 +119,7 @@ export function createServer() {
 
   app.post("/api/auth/signup", signup);
   app.post("/api/auth/login", login);
+  app.post("/api/auth/initialize", initializeTeam);
   app.post("/api/auth/create-team", authMiddleware, createTeam);
 
   app.post("/api/team/create-member", authMiddleware, createTeamMember);
