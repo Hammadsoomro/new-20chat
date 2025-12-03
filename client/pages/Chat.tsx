@@ -72,16 +72,17 @@ export default function Chat() {
   // Request notification permission on mount
   useEffect(() => {
     if ("Notification" in window) {
+      console.log("Notification API available. Current permission:", Notification.permission);
       if (Notification.permission === "granted") {
         setNotificationsEnabled(true);
-      } else if (Notification.permission !== "denied") {
-        Notification.requestPermission().then((permission) => {
-          if (permission === "granted") {
-            setNotificationsEnabled(true);
-            toast.success("Desktop notifications enabled!");
-          }
-        });
+        console.log("Notifications already granted");
+      } else if (Notification.permission === "default") {
+        console.log("Notification permission is default, not requesting automatically");
+      } else if (Notification.permission === "denied") {
+        console.log("Notifications are denied by user");
       }
+    } else {
+      console.log("Notification API not available in this browser");
     }
   }, []);
 
