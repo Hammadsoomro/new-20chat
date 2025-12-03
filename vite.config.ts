@@ -28,9 +28,9 @@ function expressPlugin(): Plugin {
   return {
     name: "express-plugin",
     apply: "serve",
-    configureServer(server) {
-      // Lazy import to avoid loading all dependencies at build time
-      const { createServer } = require("./server/index.ts");
+    async configureServer(server) {
+      // Dynamic import to lazy-load server dependencies
+      const { createServer } = await import("./server/index.js");
       const { app } = createServer();
 
       server.middlewares.use(app);
