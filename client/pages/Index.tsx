@@ -216,11 +216,12 @@ export default function Index() {
         <Card className="w-full max-w-md mx-auto p-8 shadow-2xl">
           <Tabs
             value={activeTab}
-            onValueChange={(v) => setActiveTab(v as "login" | "signup")}
+            onValueChange={(v) => setActiveTab(v as "login" | "signup" | "initialize")}
           >
-            <TabsList className="grid w-full grid-cols-2 mb-8">
+            <TabsList className="grid w-full grid-cols-3 mb-8">
               <TabsTrigger value="login">Login</TabsTrigger>
               <TabsTrigger value="signup">Sign Up</TabsTrigger>
+              <TabsTrigger value="initialize">Setup</TabsTrigger>
             </TabsList>
 
             <TabsContent value="login">
