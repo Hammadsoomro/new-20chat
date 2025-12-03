@@ -45,11 +45,16 @@ export default function Index() {
 
     setIsLoading(true);
     try {
-      const tempTeamId = localStorage.getItem("teamId") || "default-team-id";
-      await signup(signupData.name, signupData.email, signupData.password, tempTeamId);
+      const teamIdInput = (document.getElementById("team-id") as HTMLInputElement)?.value;
+      if (!teamIdInput) {
+        toast.error("Please ask your admin for a team ID or have them create your account");
+        setIsLoading(false);
+        return;
+      }
+      await signup(signupData.name, signupData.email, signupData.password, teamIdInput);
       toast.success("Signup successful!");
     } catch (error) {
-      toast.error("Signup failed. Please try again.");
+      toast.error("Signup failed. Please try again or contact your admin.");
       console.error(error);
     } finally {
       setIsLoading(false);
