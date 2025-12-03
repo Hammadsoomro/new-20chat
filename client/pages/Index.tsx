@@ -20,8 +20,9 @@ export default function Index() {
     password: "",
     confirmPassword: "",
     teamId: "",
+    teamName: "",
   });
-  const [isCreatingTeam, setIsCreatingTeam] = useState(false);
+  const [signupMode, setSignupMode] = useState<"join" | "create">("join");
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
