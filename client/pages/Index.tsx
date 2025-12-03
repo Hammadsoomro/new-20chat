@@ -81,6 +81,55 @@ export default function Index() {
     }
   };
 
+  const handleInitialize = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (initData.adminPassword !== initData.confirmPassword) {
+      toast.error("Passwords do not match");
+      return;
+    }
+
+    if (!initData.teamName || !initData.adminName || !initData.adminEmail || !initData.adminPassword) {
+      toast.error("All fields are required");
+      return;
+    }
+
+    setIsLoading(true);
+    try {
+      const response = await fetch("/api/auth/initialize", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          teamName: initData.teamName,
+          adminName: initData.adminName,
+          adminEmail: initData.adminEmail,
+          adminPassword: initData.adminPassword,
+        }),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || "Initialization failed");
+      }
+
+      const data = await response.json();
+      const { login: loginFn } = useAuth();
+
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("user", JSON.stringify(data.user));
+      toast.success("Team created successfully! You are now logged in as admin.");
+
+      // Redirect to dashboard
+      window.location.href = "/";
+    } catch (error) {
+      const errMsg = error instanceof Error ? error.message : "Initialization failed";
+      toast.error(errMsg);
+      console.error(error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-600 via-blue-500 to-purple-600 flex items-center justify-center p-4">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl w-full">
