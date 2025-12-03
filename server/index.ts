@@ -5,7 +5,7 @@ import { createServer as createHttpServer } from "http";
 import { Server as SocketIOServer } from "socket.io";
 import { connectDB } from "./lib/db";
 import { authMiddleware, AuthRequest } from "./middleware/auth";
-import { signup, login, createTeam } from "./routes/auth";
+import { signup, login, createTeam, initializeTeam } from "./routes/auth";
 import {
   createTeamMember,
   getTeamMembers,
