@@ -74,7 +74,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     });
 
     if (!response.ok) {
-      throw new Error("Signup failed");
+      let errorMessage = "Signup failed";
+      try {
+        const errorData = await response.json();
+        errorMessage = errorData.error || errorMessage;
+      } catch (e) {
+        // If response body is not JSON, use the status text
+        errorMessage = response.statusText || errorMessage;
+      }
+      throw new Error(errorMessage);
     }
 
     const data = await response.json();
