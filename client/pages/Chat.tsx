@@ -87,19 +87,37 @@ export default function Chat() {
   }, []);
 
   const showDesktopNotification = (senderName: string, messageContent: string) => {
-    if ("Notification" in window && Notification.permission === "granted") {
-      const notification = new Notification("New Message", {
-        body: `${senderName}: ${messageContent}`,
-        icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='2'><path d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/></svg>",
-        badge: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%233b82f6'><circle cx='12' cy='12' r='10'/></svg>",
-        tag: "message-notification",
-        requireInteraction: false,
-      });
+    if ("Notification" in window) {
+      console.log("Checking notification permission:", Notification.permission);
+      if (Notification.permission === "granted") {
+        try {
+          const notification = new Notification("New Message from " + senderName, {
+            body: messageContent,
+            icon: "/placeholder.svg",
+            badge: "/placeholder.svg",
+            tag: "message-notification",
+            requireInteraction: false,
+          });
 
-      notification.onclick = () => {
-        window.focus();
-        notification.close();
-      };
+          notification.onclick = () => {
+            console.log("Notification clicked");
+            window.focus();
+            notification.close();
+          };
+
+          notification.onerror = (error) => {
+            console.error("Notification error:", error);
+          };
+
+          console.log("Desktop notification sent to:", senderName);
+        } catch (error) {
+          console.error("Failed to create notification:", error);
+        }
+      } else {
+        console.log("Notification permission not granted:", Notification.permission);
+      }
+    } else {
+      console.log("Notification API not available");
     }
   };
 
