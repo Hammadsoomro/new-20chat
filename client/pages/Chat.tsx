@@ -252,16 +252,17 @@ export default function Chat() {
                     Notification.requestPermission().then((permission) => {
                       if (permission === "granted") {
                         setNotificationsEnabled(true);
-                        toast.success("Desktop notifications enabled!");
+                        toast.success("Desktop notifications enabled! ✅");
                       } else {
-                        toast.error("Notification permission denied");
+                        toast.error("Notification permission was denied");
                       }
                     });
                   } else if (Notification.permission === "granted") {
-                    toast.info("Desktop notifications are already enabled");
+                    toast.success("Desktop notifications are enabled ✅");
                   } else {
                     toast.error(
-                      "Notifications are blocked. Enable them in browser settings.",
+                      "Notifications blocked in browser settings. Click the lock icon in the address bar, set Notifications to Allow, then refresh. 🔒",
+                      { duration: 5000 },
                     );
                   }
                 }}
