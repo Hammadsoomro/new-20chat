@@ -243,10 +243,10 @@ export default function Chat() {
                 <button
                   key={contact._id}
                   onClick={() => handleSelectContact(contact)}
-                  className={`w-full p-3 rounded-lg transition text-left flex items-center justify-between ${
+                  className={`w-full p-3 rounded-lg transition-all duration-200 text-left flex items-center justify-between ${
                     selectedContact?._id === contact._id
-                      ? "bg-blue-100 text-blue-900"
-                      : "hover:bg-gray-100 text-gray-900"
+                      ? "bg-gradient-to-r from-blue-50 to-blue-100 text-blue-900 shadow-md border border-blue-200"
+                      : "hover:bg-gray-50 text-gray-900 border border-transparent hover:border-gray-300"
                   }`}
                 >
                   <div className="flex-1 min-w-0">
