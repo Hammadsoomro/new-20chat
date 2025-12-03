@@ -244,16 +244,52 @@ export default function Chat() {
           {sidebarOpen && (
             <h2 className="text-lg font-bold text-gray-900">Messages</h2>
           )}
-          <button
-            onClick={() => setSidebarOpen(!sidebarOpen)}
-            className="p-2 hover:bg-gray-100 rounded-lg transition"
-          >
-            {sidebarOpen ? (
-              <X className="w-5 h-5" />
-            ) : (
-              <Menu className="w-5 h-5" />
+          <div className="flex items-center gap-2">
+            {sidebarOpen && "Notification" in window && (
+              <button
+                onClick={() => {
+                  if (Notification.permission === "default") {
+                    Notification.requestPermission().then((permission) => {
+                      if (permission === "granted") {
+                        setNotificationsEnabled(true);
+                        toast.success("Desktop notifications enabled!");
+                      } else {
+                        toast.error("Notification permission denied");
+                      }
+                    });
+                  } else if (Notification.permission === "granted") {
+                    toast.info("Desktop notifications are already enabled");
+                  } else {
+                    toast.error(
+                      "Notifications are blocked. Enable them in browser settings.",
+                    );
+                  }
+                }}
+                className={`p-2 rounded-lg transition ${
+                  notificationsEnabled || Notification.permission === "granted"
+                    ? "bg-blue-100 text-blue-600 hover:bg-blue-200"
+                    : "text-gray-600 hover:bg-gray-100"
+                }`}
+                title="Toggle desktop notifications"
+              >
+                {notificationsEnabled || Notification.permission === "granted" ? (
+                  <Bell className="w-5 h-5" />
+                ) : (
+                  <BellOff className="w-5 h-5" />
+                )}
+              </button>
             )}
-          </button>
+            <button
+              onClick={() => setSidebarOpen(!sidebarOpen)}
+              className="p-2 hover:bg-gray-100 rounded-lg transition"
+            >
+              {sidebarOpen ? (
+                <X className="w-5 h-5" />
+              ) : (
+                <Menu className="w-5 h-5" />
+              )}
+            </button>
+          </div>
         </div>
 
         {sidebarOpen && (
