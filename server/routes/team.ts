@@ -143,6 +143,16 @@ export const getTeamInfo: RequestHandler = async (req: AuthRequest, res) => {
 
     const team = await Team.findById(user.teamId).populate("members");
 
+    // Get all team members as contacts
+    const teamMembers = await User.find({ teamId: user.teamId })
+      .select("_id name email role")
+      .exec();
+
+    // Filter out current user from team members
+    const contactsList = teamMembers.filter(
+      (member) => member._id.toString() !== userId,
+    );
+
     res.json({
       user: {
         id: user._id,
@@ -155,7 +165,7 @@ export const getTeamInfo: RequestHandler = async (req: AuthRequest, res) => {
         name: team?.name,
         members: team?.members,
       },
-      contacts: user.contacts,
+      contacts: contactsList,
     });
   } catch (error) {
     console.error("Get team info error:", error);

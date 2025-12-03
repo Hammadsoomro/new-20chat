@@ -11,7 +11,9 @@ import { MessageCircle } from "lucide-react";
 export default function Index() {
   const { login, signup } = useAuth();
   const [isLoading, setIsLoading] = useState(false);
-  const [activeTab, setActiveTab] = useState<"login" | "signup">("login");
+  const [activeTab, setActiveTab] = useState<"login" | "signup" | "initialize">(
+    "login",
+  );
 
   const [loginData, setLoginData] = useState({ email: "", password: "" });
   const [signupData, setSignupData] = useState({
@@ -21,6 +23,13 @@ export default function Index() {
     confirmPassword: "",
     teamId: "",
   });
+  const [initData, setInitData] = useState({
+    teamName: "",
+    adminName: "",
+    adminEmail: "",
+    adminPassword: "",
+    confirmPassword: "",
+  });
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -29,7 +38,8 @@ export default function Index() {
       await login(loginData.email, loginData.password);
       toast.success("Login successful!");
     } catch (error) {
-      toast.error("Login failed. Please check your credentials.");
+      const errMsg = error instanceof Error ? error.message : "Login failed";
+      toast.error(errMsg);
       console.error(error);
     } finally {
       setIsLoading(false);
@@ -67,6 +77,63 @@ export default function Index() {
       toast.error(
         errMsg || "Signup failed. Please try again or contact your admin.",
       );
+      console.error(error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleInitialize = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (initData.adminPassword !== initData.confirmPassword) {
+      toast.error("Passwords do not match");
+      return;
+    }
+
+    if (
+      !initData.teamName ||
+      !initData.adminName ||
+      !initData.adminEmail ||
+      !initData.adminPassword
+    ) {
+      toast.error("All fields are required");
+      return;
+    }
+
+    setIsLoading(true);
+    try {
+      const response = await fetch("/api/auth/initialize", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          teamName: initData.teamName,
+          adminName: initData.adminName,
+          adminEmail: initData.adminEmail,
+          adminPassword: initData.adminPassword,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Initialization failed");
+      }
+
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("user", JSON.stringify(data.user));
+      toast.success(
+        "Team created successfully! You are now logged in as admin.",
+      );
+
+      // Redirect to dashboard
+      setTimeout(() => {
+        window.location.href = "/";
+      }, 1000);
+    } catch (error) {
+      const errMsg =
+        error instanceof Error ? error.message : "Initialization failed";
+      toast.error(errMsg);
       console.error(error);
     } finally {
       setIsLoading(false);
@@ -159,11 +226,14 @@ export default function Index() {
         <Card className="w-full max-w-md mx-auto p-8 shadow-2xl">
           <Tabs
             value={activeTab}
-            onValueChange={(v) => setActiveTab(v as "login" | "signup")}
+            onValueChange={(v) =>
+              setActiveTab(v as "login" | "signup" | "initialize")
+            }
           >
-            <TabsList className="grid w-full grid-cols-2 mb-8">
+            <TabsList className="grid w-full grid-cols-3 mb-8">
               <TabsTrigger value="login">Login</TabsTrigger>
               <TabsTrigger value="signup">Sign Up</TabsTrigger>
+              <TabsTrigger value="initialize">Setup</TabsTrigger>
             </TabsList>
 
             <TabsContent value="login">
@@ -280,6 +350,92 @@ export default function Index() {
                 </div>
                 <Button type="submit" className="w-full" disabled={isLoading}>
                   {isLoading ? "Signing up..." : "Join Team"}
+                </Button>
+              </form>
+            </TabsContent>
+
+            <TabsContent value="initialize">
+              <form onSubmit={handleInitialize} className="space-y-4">
+                <div className="bg-green-50 border border-green-200 rounded-lg p-3 text-sm text-green-800 mb-4">
+                  <p className="font-semibold mb-1">Create Your First Team</p>
+                  <p>
+                    Set up your workspace by creating the first team and admin
+                    account.
+                  </p>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="team-name">Team Name</Label>
+                  <Input
+                    id="team-name"
+                    type="text"
+                    placeholder="Your Team Name"
+                    value={initData.teamName}
+                    onChange={(e) =>
+                      setInitData({ ...initData, teamName: e.target.value })
+                    }
+                    required
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="admin-name">Full Name</Label>
+                  <Input
+                    id="admin-name"
+                    type="text"
+                    placeholder="John Doe"
+                    value={initData.adminName}
+                    onChange={(e) =>
+                      setInitData({ ...initData, adminName: e.target.value })
+                    }
+                    required
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="admin-email">Email</Label>
+                  <Input
+                    id="admin-email"
+                    type="email"
+                    placeholder="admin@example.com"
+                    value={initData.adminEmail}
+                    onChange={(e) =>
+                      setInitData({ ...initData, adminEmail: e.target.value })
+                    }
+                    required
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="init-password">Password</Label>
+                  <Input
+                    id="init-password"
+                    type="password"
+                    placeholder="••••••••"
+                    value={initData.adminPassword}
+                    onChange={(e) =>
+                      setInitData({
+                        ...initData,
+                        adminPassword: e.target.value,
+                      })
+                    }
+                    required
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="init-confirm">Confirm Password</Label>
+                  <Input
+                    id="init-confirm"
+                    type="password"
+                    placeholder="••••••••"
+                    value={initData.confirmPassword}
+                    onChange={(e) =>
+                      setInitData({
+                        ...initData,
+                        confirmPassword: e.target.value,
+                      })
+                    }
+                    required
+                  />
+                </div>
+                <Button type="submit" className="w-full" disabled={isLoading}>
+                  {isLoading ? "Creating Team..." : "Create Team"}
                 </Button>
               </form>
             </TabsContent>

@@ -15,6 +15,8 @@ import {
   Send,
   Menu,
   X,
+  Bell,
+  BellOff,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
@@ -50,6 +52,7 @@ export default function Chat() {
   );
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [isLoading, setIsLoading] = useState(true);
+  const [notificationsEnabled, setNotificationsEnabled] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const filteredContacts = contacts.filter(
@@ -65,6 +68,72 @@ export default function Chat() {
   useEffect(() => {
     scrollToBottom();
   }, [messages]);
+
+  // Request notification permission on mount
+  useEffect(() => {
+    if ("Notification" in window) {
+      console.log(
+        "Notification API available. Current permission:",
+        Notification.permission,
+      );
+      if (Notification.permission === "granted") {
+        setNotificationsEnabled(true);
+        console.log("Notifications already granted");
+      } else if (Notification.permission === "default") {
+        console.log(
+          "Notification permission is default, not requesting automatically",
+        );
+      } else if (Notification.permission === "denied") {
+        console.log("Notifications are denied by user");
+      }
+    } else {
+      console.log("Notification API not available in this browser");
+    }
+  }, []);
+
+  const showDesktopNotification = (
+    senderName: string,
+    messageContent: string,
+  ) => {
+    if ("Notification" in window) {
+      console.log("Checking notification permission:", Notification.permission);
+      if (Notification.permission === "granted") {
+        try {
+          const notification = new Notification(
+            "New Message from " + senderName,
+            {
+              body: messageContent,
+              icon: "/placeholder.svg",
+              badge: "/placeholder.svg",
+              tag: "message-notification",
+              requireInteraction: false,
+            },
+          );
+
+          notification.onclick = () => {
+            console.log("Notification clicked");
+            window.focus();
+            notification.close();
+          };
+
+          notification.onerror = (error) => {
+            console.error("Notification error:", error);
+          };
+
+          console.log("Desktop notification sent to:", senderName);
+        } catch (error) {
+          console.error("Failed to create notification:", error);
+        }
+      } else {
+        console.log(
+          "Notification permission not granted:",
+          Notification.permission,
+        );
+      }
+    } else {
+      console.log("Notification API not available");
+    }
+  };
 
   useEffect(() => {
     const loadContacts = async () => {
@@ -92,6 +161,12 @@ export default function Chat() {
     if (!socket || !user) return;
 
     socket.on("new_message", (message: ChatMessage) => {
+      // Show desktop notification regardless of focused tab
+      showDesktopNotification(
+        message.senderName || "Team Member",
+        message.content,
+      );
+
       if (selectedContact && message.senderId === selectedContact._id) {
         setMessages((prev) => [...prev, message]);
         playNotificationSound();
@@ -101,8 +176,32 @@ export default function Chat() {
           [message.senderId]: (prev[message.senderId] || 0) + 1,
         }));
         playNotificationSound();
-        toast.info(
-          `New message from ${message.senderName || message.senderId}`,
+        toast.custom(
+          (t) => (
+            <div className="bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-lg shadow-2xl p-4 flex items-center gap-3 animate-in slide-in-from-top">
+              <div className="bg-white bg-opacity-20 rounded-full p-2">
+                <MessageCircle className="w-5 h-5" />
+              </div>
+              <div className="flex-1">
+                <p className="font-semibold">
+                  {message.senderName || "New Message"}
+                </p>
+                <p className="text-sm text-blue-100 truncate">
+                  {message.content}
+                </p>
+              </div>
+              <button
+                onClick={() => toast.dismiss(t)}
+                className="text-blue-200 hover:text-white transition"
+              >
+                ✕
+              </button>
+            </div>
+          ),
+          {
+            duration: 4000,
+            position: "top-center",
+          },
         );
       }
     });
@@ -185,16 +284,54 @@ export default function Chat() {
           {sidebarOpen && (
             <h2 className="text-lg font-bold text-gray-900">Messages</h2>
           )}
-          <button
-            onClick={() => setSidebarOpen(!sidebarOpen)}
-            className="p-2 hover:bg-gray-100 rounded-lg transition"
-          >
-            {sidebarOpen ? (
-              <X className="w-5 h-5" />
-            ) : (
-              <Menu className="w-5 h-5" />
+          <div className="flex items-center gap-2">
+            {sidebarOpen && "Notification" in window && (
+              <button
+                onClick={() => {
+                  if (Notification.permission === "default") {
+                    Notification.requestPermission().then((permission) => {
+                      if (permission === "granted") {
+                        setNotificationsEnabled(true);
+                        toast.success("Desktop notifications enabled! ✅");
+                      } else {
+                        toast.error("Notification permission was denied");
+                      }
+                    });
+                  } else if (Notification.permission === "granted") {
+                    toast.success("Desktop notifications are enabled ✅");
+                  } else {
+                    toast.error(
+                      "Notifications blocked in browser settings. Click the lock icon in the address bar, set Notifications to Allow, then refresh. 🔒",
+                      { duration: 5000 },
+                    );
+                  }
+                }}
+                className={`p-2 rounded-lg transition ${
+                  notificationsEnabled || Notification.permission === "granted"
+                    ? "bg-blue-100 text-blue-600 hover:bg-blue-200"
+                    : "text-gray-600 hover:bg-gray-100"
+                }`}
+                title="Toggle desktop notifications"
+              >
+                {notificationsEnabled ||
+                Notification.permission === "granted" ? (
+                  <Bell className="w-5 h-5" />
+                ) : (
+                  <BellOff className="w-5 h-5" />
+                )}
+              </button>
             )}
-          </button>
+            <button
+              onClick={() => setSidebarOpen(!sidebarOpen)}
+              className="p-2 hover:bg-gray-100 rounded-lg transition"
+            >
+              {sidebarOpen ? (
+                <X className="w-5 h-5" />
+              ) : (
+                <Menu className="w-5 h-5" />
+              )}
+            </button>
+          </div>
         </div>
 
         {sidebarOpen && (
@@ -226,10 +363,10 @@ export default function Chat() {
                 <button
                   key={contact._id}
                   onClick={() => handleSelectContact(contact)}
-                  className={`w-full p-3 rounded-lg transition text-left flex items-center justify-between ${
+                  className={`w-full p-3 rounded-lg transition-all duration-200 text-left flex items-center justify-between ${
                     selectedContact?._id === contact._id
-                      ? "bg-blue-100 text-blue-900"
-                      : "hover:bg-gray-100 text-gray-900"
+                      ? "bg-gradient-to-r from-blue-50 to-blue-100 text-blue-900 shadow-md border border-blue-200"
+                      : "hover:bg-gray-50 text-gray-900 border border-transparent hover:border-gray-300"
                   }`}
                 >
                   <div className="flex-1 min-w-0">
@@ -241,9 +378,14 @@ export default function Chat() {
                     )}
                   </div>
                   {unreadCounts[contact._id] > 0 && (
-                    <Badge className="ml-2 bg-red-500">
-                      {unreadCounts[contact._id]}
-                    </Badge>
+                    <div className="ml-2 flex items-center justify-center">
+                      <div className="relative">
+                        <div className="absolute inset-0 bg-red-500 rounded-full animate-pulse"></div>
+                        <Badge className="relative ml-2 bg-red-500 text-white font-bold shadow-lg">
+                          {unreadCounts[contact._id]}
+                        </Badge>
+                      </div>
+                    </div>
                   )}
                 </button>
               ))
