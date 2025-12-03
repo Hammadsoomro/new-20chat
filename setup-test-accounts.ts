@@ -2,7 +2,7 @@ import "dotenv/config";
 import mongoose from "mongoose";
 import { User } from "./server/models/User";
 import { Team } from "./server/models/Team";
-import { hashPassword, generateToken } from "./server/lib/auth";
+import { hashPassword } from "./server/lib/auth";
 
 const MONGODB_URI = process.env.MONGODB_URI;
 
@@ -17,28 +17,33 @@ async function setupTestAccounts() {
     await User.deleteMany({});
     await Team.deleteMany({});
 
-    // Create team
-    console.log("Creating team...");
-    const team = new Team({
-      name: "Test Team",
-      members: [],
-    });
-    await team.save();
-    console.log("Team created:", team._id);
-
-    // Create admin user
+    // Create admin user first (without team)
     console.log("Creating admin user...");
     const adminPassword = await hashPassword("1234");
     const adminUser = new User({
       name: "Hammad Soomro",
       email: "hammadsoomro810@gmail.com",
       password: adminPassword,
-      teamId: team._id,
+      teamId: new mongoose.Types.ObjectId(),
       role: "admin",
       contacts: [],
     });
     await adminUser.save();
     console.log("Admin user created:", adminUser.email);
+
+    // Create team with admin
+    console.log("Creating team...");
+    const team = new Team({
+      name: "Test Team",
+      adminId: adminUser._id,
+      members: [adminUser._id],
+    });
+    await team.save();
+    console.log("Team created:", team._id);
+
+    // Update admin user with correct team ID
+    adminUser.teamId = team._id;
+    await adminUser.save();
 
     // Create member user
     console.log("Creating member user...");
@@ -54,14 +59,14 @@ async function setupTestAccounts() {
     await memberUser.save();
     console.log("Member user created:", memberUser.email);
 
-    // Update team with members
-    team.adminId = adminUser._id;
-    team.members = [adminUser._id, memberUser._id];
+    // Update team with member
+    team.members.push(memberUser._id);
     await team.save();
-    console.log("Team updated with members");
+    console.log("Team updated with member");
 
     console.log("\n✅ Setup complete!");
     console.log("\nTest Accounts:");
+    console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
     console.log("Admin:");
     console.log("  Email: hammadsoomro810@gmail.com");
     console.log("  Password: 1234");
@@ -71,6 +76,7 @@ async function setupTestAccounts() {
     console.log("  Password: 1234");
     console.log("  Role: member");
     console.log("  Team ID:", team._id.toString());
+    console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
 
     await mongoose.disconnect();
   } catch (error) {
