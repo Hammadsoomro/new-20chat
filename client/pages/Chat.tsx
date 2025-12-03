@@ -101,9 +101,26 @@ export default function Chat() {
           [message.senderId]: (prev[message.senderId] || 0) + 1,
         }));
         playNotificationSound();
-        toast.info(
-          `New message from ${message.senderName || message.senderId}`,
-        );
+        toast.custom((t) => (
+          <div className="bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-lg shadow-2xl p-4 flex items-center gap-3 animate-in slide-in-from-top">
+            <div className="bg-white bg-opacity-20 rounded-full p-2">
+              <MessageCircle className="w-5 h-5" />
+            </div>
+            <div className="flex-1">
+              <p className="font-semibold">{message.senderName || "New Message"}</p>
+              <p className="text-sm text-blue-100 truncate">{message.content}</p>
+            </div>
+            <button
+              onClick={() => toast.dismiss(t)}
+              className="text-blue-200 hover:text-white transition"
+            >
+              ✕
+            </button>
+          </div>
+        ), {
+          duration: 4000,
+          position: "top-center",
+        });
       }
     });
 
