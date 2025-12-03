@@ -51,6 +51,9 @@ export function createServer() {
       try {
         const { senderId, receiverId, groupId, content } = data;
 
+        const sender = await User.findById(senderId);
+        const senderName = sender?.name || "Unknown";
+
         const message = new Message({
           senderId,
           receiverId: receiverId || null,
@@ -67,6 +70,7 @@ export function createServer() {
             io.to(receiverSocketId).emit("new_message", {
               id: message._id,
               senderId,
+              senderName,
               receiverId,
               content,
               timestamp: message.createdAt,
@@ -76,6 +80,7 @@ export function createServer() {
           io.to(`group_${groupId}`).emit("group_message", {
             id: message._id,
             senderId,
+            senderName,
             groupId,
             content,
             timestamp: message.createdAt,
