@@ -93,6 +93,67 @@ export const login: RequestHandler = async (req, res) => {
   }
 };
 
+export const initializeTeam: RequestHandler = async (req, res) => {
+  try {
+    const { teamName, adminName, adminEmail, adminPassword } = req.body;
+
+    if (!teamName || !adminName || !adminEmail || !adminPassword) {
+      return res.status(400).json({
+        error: "Missing required fields: teamName, adminName, adminEmail, adminPassword",
+      });
+    }
+
+    const existingUser = await User.findOne({ email: adminEmail });
+    if (existingUser) {
+      return res.status(400).json({ error: "Email already registered" });
+    }
+
+    const hashedPassword = await hashPassword(adminPassword);
+
+    const team = new Team({
+      name: teamName,
+      members: [],
+    });
+
+    await team.save();
+
+    const user = new User({
+      name: adminName,
+      email: adminEmail,
+      password: hashedPassword,
+      teamId: team._id,
+      role: "admin",
+      contacts: [],
+    });
+
+    await user.save();
+
+    team.adminId = user._id;
+    team.members.push(user._id);
+    await team.save();
+
+    const token = generateToken(user._id.toString(), adminEmail, "admin");
+
+    res.status(201).json({
+      token,
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        teamId: user.teamId,
+      },
+      team: {
+        id: team._id,
+        name: team.name,
+      },
+    });
+  } catch (error) {
+    console.error("Initialize team error:", error);
+    res.status(500).json({ error: "Failed to initialize team" });
+  }
+};
+
 export const createTeam: RequestHandler = async (req, res) => {
   try {
     const { name } = req.body;
