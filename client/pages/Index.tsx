@@ -37,6 +37,38 @@ export default function Index() {
     }
   };
 
+  const handleCreateTeamAndSignup = async () => {
+    setIsLoading(true);
+    try {
+      const token = localStorage.getItem("token");
+      if (!token) {
+        toast.error("Please login first");
+        setIsLoading(false);
+        return;
+      }
+
+      const teamResponse = await fetch("/api/auth/create-team", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ name: signupData.name + "'s Team" }),
+      });
+
+      if (teamResponse.ok) {
+        const teamData = await teamResponse.json();
+        setSignupData({ ...signupData, teamId: teamData.team.id });
+        toast.success("Team created! Now you can add team members.");
+      }
+    } catch (error) {
+      toast.error("Failed to create team");
+      console.error(error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -45,14 +77,15 @@ export default function Index() {
       return;
     }
 
+    const teamIdInput = signupData.teamId || (document.getElementById("team-id") as HTMLInputElement)?.value;
+
+    if (!teamIdInput) {
+      toast.error("Please provide a team ID. You can create a new team after logging in.");
+      return;
+    }
+
     setIsLoading(true);
     try {
-      const teamIdInput = (document.getElementById("team-id") as HTMLInputElement)?.value;
-      if (!teamIdInput) {
-        toast.error("Please ask your admin for a team ID or have them create your account");
-        setIsLoading(false);
-        return;
-      }
       await signup(signupData.name, signupData.email, signupData.password, teamIdInput);
       toast.success("Signup successful!");
     } catch (error) {
