@@ -19,7 +19,9 @@ export default function Index() {
     email: "",
     password: "",
     confirmPassword: "",
+    teamId: "",
   });
+  const [isCreatingTeam, setIsCreatingTeam] = useState(false);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
