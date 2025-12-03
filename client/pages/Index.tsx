@@ -170,6 +170,15 @@ export default function Index() {
                   />
                 </div>
                 <div className="space-y-2">
+                  <Label htmlFor="team-id">Team ID (from your admin)</Label>
+                  <Input
+                    id="team-id"
+                    type="text"
+                    placeholder="Ask your team admin for this"
+                    required
+                  />
+                </div>
+                <div className="space-y-2">
                   <Label htmlFor="signup-password">Password</Label>
                   <Input
                     id="signup-password"
