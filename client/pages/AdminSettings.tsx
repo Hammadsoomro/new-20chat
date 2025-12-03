@@ -85,7 +85,11 @@ export default function AdminSettings() {
       return;
     }
 
-    if (!newMemberData.name || !newMemberData.email || !newMemberData.password) {
+    if (
+      !newMemberData.name ||
+      !newMemberData.email ||
+      !newMemberData.password
+    ) {
       toast.error("All fields are required");
       return;
     }
@@ -161,8 +165,12 @@ export default function AdminSettings() {
               <ArrowLeft className="w-5 h-5" />
             </button>
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">Team Management</h1>
-              <p className="text-gray-600 mt-1">Manage your team members and permissions</p>
+              <h1 className="text-3xl font-bold text-gray-900">
+                Team Management
+              </h1>
+              <p className="text-gray-600 mt-1">
+                Manage your team members and permissions
+              </p>
             </div>
           </div>
           <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
@@ -176,7 +184,8 @@ export default function AdminSettings() {
               <DialogHeader>
                 <DialogTitle>Create New Team Member</DialogTitle>
                 <DialogDescription>
-                  Add a new member to your team. They will receive login credentials.
+                  Add a new member to your team. They will receive login
+                  credentials.
                 </DialogDescription>
               </DialogHeader>
 
@@ -188,7 +197,10 @@ export default function AdminSettings() {
                     placeholder="John Doe"
                     value={newMemberData.name}
                     onChange={(e) =>
-                      setNewMemberData({ ...newMemberData, name: e.target.value })
+                      setNewMemberData({
+                        ...newMemberData,
+                        name: e.target.value,
+                      })
                     }
                     required
                   />
@@ -202,7 +214,10 @@ export default function AdminSettings() {
                     placeholder="john@example.com"
                     value={newMemberData.email}
                     onChange={(e) =>
-                      setNewMemberData({ ...newMemberData, email: e.target.value })
+                      setNewMemberData({
+                        ...newMemberData,
+                        email: e.target.value,
+                      })
                     }
                     required
                   />
@@ -216,7 +231,10 @@ export default function AdminSettings() {
                     placeholder="••••••••"
                     value={newMemberData.password}
                     onChange={(e) =>
-                      setNewMemberData({ ...newMemberData, password: e.target.value })
+                      setNewMemberData({
+                        ...newMemberData,
+                        password: e.target.value,
+                      })
                     }
                     required
                   />
@@ -264,19 +282,26 @@ export default function AdminSettings() {
         <Card className="overflow-hidden">
           <div className="p-6 border-b border-gray-200 flex items-center gap-2">
             <Users className="w-5 h-5 text-gray-600" />
-            <h2 className="text-lg font-semibold text-gray-900">Team Members</h2>
+            <h2 className="text-lg font-semibold text-gray-900">
+              Team Members
+            </h2>
             <span className="ml-auto text-sm text-gray-600">
               {teamMembers.length} member{teamMembers.length !== 1 ? "s" : ""}
             </span>
           </div>
 
           {isLoading ? (
-            <div className="p-8 text-center text-gray-500">Loading team members...</div>
+            <div className="p-8 text-center text-gray-500">
+              Loading team members...
+            </div>
           ) : teamMembers.length === 0 ? (
             <div className="p-8 text-center">
               <Users className="w-12 h-12 text-gray-300 mx-auto mb-3" />
               <p className="text-gray-600 mb-4">No team members yet</p>
-              <Button className="gap-2 bg-blue-600 hover:bg-blue-700" onClick={() => setDialogOpen(true)}>
+              <Button
+                className="gap-2 bg-blue-600 hover:bg-blue-700"
+                onClick={() => setDialogOpen(true)}
+              >
                 <Plus className="w-4 h-4" />
                 Add First Member
               </Button>
@@ -295,7 +320,9 @@ export default function AdminSettings() {
                 <TableBody>
                   {teamMembers.map((member) => (
                     <TableRow key={member._id}>
-                      <TableCell className="font-medium">{member.name}</TableCell>
+                      <TableCell className="font-medium">
+                        {member.name}
+                      </TableCell>
                       <TableCell>{member.email}</TableCell>
                       <TableCell>
                         <span className="inline-block px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-medium capitalize">
@@ -324,7 +351,9 @@ export default function AdminSettings() {
         </Card>
 
         <Card className="mt-6 p-6 bg-blue-50 border border-blue-200">
-          <h3 className="text-lg font-semibold text-blue-900 mb-3">Team Information</h3>
+          <h3 className="text-lg font-semibold text-blue-900 mb-3">
+            Team Information
+          </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <p className="text-sm text-blue-700">Your Team ID</p>
@@ -332,7 +361,9 @@ export default function AdminSettings() {
             </div>
             <div>
               <p className="text-sm text-blue-700">Your Role</p>
-              <p className="font-semibold text-gray-900 mt-1 capitalize">{user?.role}</p>
+              <p className="font-semibold text-gray-900 mt-1 capitalize">
+                {user?.role}
+              </p>
             </div>
           </div>
         </Card>

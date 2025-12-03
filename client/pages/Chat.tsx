@@ -6,7 +6,16 @@ import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { MessageCircle, Phone, Video, MoreVertical, Search, Send, Menu, X } from "lucide-react";
+import {
+  MessageCircle,
+  Phone,
+  Video,
+  MoreVertical,
+  Search,
+  Send,
+  Menu,
+  X,
+} from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 
@@ -36,7 +45,9 @@ export default function Chat() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [messageInput, setMessageInput] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
-  const [unreadCounts, setUnreadCounts] = useState<{ [key: string]: number }>({});
+  const [unreadCounts, setUnreadCounts] = useState<{ [key: string]: number }>(
+    {},
+  );
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [isLoading, setIsLoading] = useState(true);
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -44,7 +55,7 @@ export default function Chat() {
   const filteredContacts = contacts.filter(
     (contact) =>
       contact.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      contact.email.toLowerCase().includes(searchQuery.toLowerCase())
+      contact.email.toLowerCase().includes(searchQuery.toLowerCase()),
   );
 
   const scrollToBottom = () => {
@@ -90,7 +101,9 @@ export default function Chat() {
           [message.senderId]: (prev[message.senderId] || 0) + 1,
         }));
         playNotificationSound();
-        toast.info(`New message from ${message.senderName || message.senderId}`);
+        toast.info(
+          `New message from ${message.senderName || message.senderId}`,
+        );
       }
     });
 
@@ -106,7 +119,8 @@ export default function Chat() {
   }, [socket, user, selectedContact]);
 
   const playNotificationSound = () => {
-    const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
+    const audioContext = new (window.AudioContext ||
+      (window as any).webkitAudioContext)();
     const oscillator = audioContext.createOscillator();
     const gainNode = audioContext.createGain();
 
@@ -117,7 +131,10 @@ export default function Chat() {
     oscillator.type = "sine";
 
     gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
-    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+    gainNode.gain.exponentialRampToValueAtTime(
+      0.01,
+      audioContext.currentTime + 0.1,
+    );
 
     oscillator.start(audioContext.currentTime);
     oscillator.stop(audioContext.currentTime + 0.1);
@@ -165,12 +182,18 @@ export default function Chat() {
         } bg-white border-r border-gray-200 transition-all duration-300 flex flex-col shadow-lg`}
       >
         <div className="p-4 border-b border-gray-200 flex items-center justify-between">
-          {sidebarOpen && <h2 className="text-lg font-bold text-gray-900">Messages</h2>}
+          {sidebarOpen && (
+            <h2 className="text-lg font-bold text-gray-900">Messages</h2>
+          )}
           <button
             onClick={() => setSidebarOpen(!sidebarOpen)}
             className="p-2 hover:bg-gray-100 rounded-lg transition"
           >
-            {sidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {sidebarOpen ? (
+              <X className="w-5 h-5" />
+            ) : (
+              <Menu className="w-5 h-5" />
+            )}
           </button>
         </div>
 
@@ -191,9 +214,13 @@ export default function Chat() {
         <ScrollArea className="flex-1">
           <div className="p-2 space-y-2">
             {isLoading ? (
-              <div className="p-4 text-center text-gray-500">Loading contacts...</div>
+              <div className="p-4 text-center text-gray-500">
+                Loading contacts...
+              </div>
             ) : filteredContacts.length === 0 ? (
-              <div className="p-4 text-center text-gray-500">No contacts found</div>
+              <div className="p-4 text-center text-gray-500">
+                No contacts found
+              </div>
             ) : (
               filteredContacts.map((contact) => (
                 <button
@@ -207,10 +234,16 @@ export default function Chat() {
                 >
                   <div className="flex-1 min-w-0">
                     <p className="font-semibold truncate">{contact.name}</p>
-                    {sidebarOpen && <p className="text-xs text-gray-500 truncate">{contact.email}</p>}
+                    {sidebarOpen && (
+                      <p className="text-xs text-gray-500 truncate">
+                        {contact.email}
+                      </p>
+                    )}
                   </div>
                   {unreadCounts[contact._id] > 0 && (
-                    <Badge className="ml-2 bg-red-500">{unreadCounts[contact._id]}</Badge>
+                    <Badge className="ml-2 bg-red-500">
+                      {unreadCounts[contact._id]}
+                    </Badge>
                   )}
                 </button>
               ))
@@ -224,7 +257,9 @@ export default function Chat() {
           <>
             <div className="bg-white border-b border-gray-200 p-4 flex items-center justify-between shadow-sm">
               <div>
-                <h3 className="text-lg font-bold text-gray-900">{selectedContact.name}</h3>
+                <h3 className="text-lg font-bold text-gray-900">
+                  {selectedContact.name}
+                </h3>
                 <p className="text-sm text-gray-500">{selectedContact.email}</p>
               </div>
               <div className="flex items-center gap-3">
@@ -246,7 +281,9 @@ export default function Chat() {
                   <div
                     key={message.id}
                     className={`flex ${
-                      message.senderId === user?.id ? "justify-end" : "justify-start"
+                      message.senderId === user?.id
+                        ? "justify-end"
+                        : "justify-start"
                     }`}
                   >
                     <div
@@ -268,7 +305,10 @@ export default function Chat() {
             </ScrollArea>
 
             <div className="bg-white border-t border-gray-200 p-4">
-              <form onSubmit={handleSendMessage} className="flex items-center gap-3">
+              <form
+                onSubmit={handleSendMessage}
+                className="flex items-center gap-3"
+              >
                 <Input
                   placeholder="Type a message..."
                   value={messageInput}
@@ -285,7 +325,9 @@ export default function Chat() {
                 </Button>
               </form>
               {!isConnected && (
-                <p className="text-xs text-red-600 mt-2">Connecting to server...</p>
+                <p className="text-xs text-red-600 mt-2">
+                  Connecting to server...
+                </p>
               )}
             </div>
           </>
@@ -293,8 +335,12 @@ export default function Chat() {
           <div className="flex-1 flex items-center justify-center">
             <div className="text-center">
               <MessageCircle className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">No chat selected</h3>
-              <p className="text-gray-600">Select a contact to start messaging</p>
+              <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                No chat selected
+              </h3>
+              <p className="text-gray-600">
+                Select a contact to start messaging
+              </p>
             </div>
           </div>
         )}

@@ -14,7 +14,7 @@ const groupSchema = new Schema<IGroup>(
     name: { type: String, required: true },
     members: [{ type: Schema.Types.ObjectId, ref: "User" }],
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 export const Group = mongoose.model<IGroup>("Group", groupSchema);

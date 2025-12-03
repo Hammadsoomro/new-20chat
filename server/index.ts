@@ -6,7 +6,12 @@ import { Server as SocketIOServer } from "socket.io";
 import { connectDB } from "./lib/db";
 import { authMiddleware, AuthRequest } from "./middleware/auth";
 import { signup, login, createTeam } from "./routes/auth";
-import { createTeamMember, getTeamMembers, createGroup, getTeamInfo } from "./routes/team";
+import {
+  createTeamMember,
+  getTeamMembers,
+  createGroup,
+  getTeamInfo,
+} from "./routes/team";
 import { User } from "./models/User";
 import { Message } from "./models/Message";
 import { handleDemo } from "./routes/demo";

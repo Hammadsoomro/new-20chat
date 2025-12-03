@@ -33,12 +33,18 @@ export default function Dashboard() {
         } bg-white border-r border-gray-200 transition-all duration-300 flex flex-col shadow-lg`}
       >
         <div className="p-4 flex items-center justify-between border-b border-gray-200">
-          {sidebarOpen && <h1 className="text-xl font-bold text-blue-600">TeamChat</h1>}
+          {sidebarOpen && (
+            <h1 className="text-xl font-bold text-blue-600">TeamChat</h1>
+          )}
           <button
             onClick={() => setSidebarOpen(!sidebarOpen)}
             className="p-2 hover:bg-gray-100 rounded-lg transition"
           >
-            {sidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {sidebarOpen ? (
+              <X className="w-5 h-5" />
+            ) : (
+              <Menu className="w-5 h-5" />
+            )}
           </button>
         </div>
 
@@ -75,7 +81,9 @@ export default function Dashboard() {
             </div>
             {sidebarOpen && (
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-semibold text-gray-900 truncate">{user?.name}</p>
+                <p className="text-sm font-semibold text-gray-900 truncate">
+                  {user?.name}
+                </p>
                 <p className="text-xs text-gray-500">{user?.role}</p>
               </div>
             )}
@@ -98,7 +106,9 @@ export default function Dashboard() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-gray-600 text-sm mb-2">Welcome</p>
-                  <h2 className="text-2xl font-bold text-gray-900">{user?.name}</h2>
+                  <h2 className="text-2xl font-bold text-gray-900">
+                    {user?.name}
+                  </h2>
                 </div>
                 <MessageCircle className="w-12 h-12 text-blue-600 opacity-20" />
               </div>
@@ -108,7 +118,9 @@ export default function Dashboard() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-gray-600 text-sm mb-2">Role</p>
-                  <h2 className="text-2xl font-bold text-gray-900 capitalize">{user?.role}</h2>
+                  <h2 className="text-2xl font-bold text-gray-900 capitalize">
+                    {user?.role}
+                  </h2>
                 </div>
                 <Users className="w-12 h-12 text-purple-600 opacity-20" />
               </div>
@@ -118,7 +130,9 @@ export default function Dashboard() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-gray-600 text-sm mb-2">Team ID</p>
-                  <h2 className="text-lg font-bold text-gray-900 truncate">{user?.teamId}</h2>
+                  <h2 className="text-lg font-bold text-gray-900 truncate">
+                    {user?.teamId}
+                  </h2>
                 </div>
                 <Settings className="w-12 h-12 text-green-600 opacity-20" />
               </div>
@@ -126,7 +140,9 @@ export default function Dashboard() {
           </div>
 
           <Card className="p-8">
-            <h3 className="text-xl font-bold text-gray-900 mb-6">Quick Actions</h3>
+            <h3 className="text-xl font-bold text-gray-900 mb-6">
+              Quick Actions
+            </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <button
                 onClick={() => navigate("/chat")}
@@ -134,8 +150,12 @@ export default function Dashboard() {
               >
                 <div className="flex items-center justify-between">
                   <div>
-                    <h4 className="font-semibold text-gray-900">Start Messaging</h4>
-                    <p className="text-sm text-gray-600">Chat with your team members</p>
+                    <h4 className="font-semibold text-gray-900">
+                      Start Messaging
+                    </h4>
+                    <p className="text-sm text-gray-600">
+                      Chat with your team members
+                    </p>
                   </div>
                   <ChevronRight className="w-5 h-5 text-gray-400 group-hover:text-gray-600" />
                 </div>
@@ -148,8 +168,12 @@ export default function Dashboard() {
                 >
                   <div className="flex items-center justify-between">
                     <div>
-                      <h4 className="font-semibold text-gray-900">Team Management</h4>
-                      <p className="text-sm text-gray-600">Manage team members</p>
+                      <h4 className="font-semibold text-gray-900">
+                        Team Management
+                      </h4>
+                      <p className="text-sm text-gray-600">
+                        Manage team members
+                      </p>
                     </div>
                     <ChevronRight className="w-5 h-5 text-gray-400 group-hover:text-gray-600" />
                   </div>
@@ -176,9 +200,7 @@ function NavItem({ icon, label, active, onClick, sidebarOpen }: NavItemProps) {
     <button
       onClick={onClick}
       className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg transition ${
-        active
-          ? "bg-blue-100 text-blue-600"
-          : "text-gray-700 hover:bg-gray-100"
+        active ? "bg-blue-100 text-blue-600" : "text-gray-700 hover:bg-gray-100"
       }`}
     >
       {icon}

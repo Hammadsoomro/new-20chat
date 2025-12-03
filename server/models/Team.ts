@@ -14,7 +14,7 @@ const teamSchema = new Schema<ITeam>(
     adminId: { type: Schema.Types.ObjectId, ref: "User", required: true },
     members: [{ type: Schema.Types.ObjectId, ref: "User" }],
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 export const Team = mongoose.model<ITeam>("Team", teamSchema);

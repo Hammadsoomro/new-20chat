@@ -17,7 +17,7 @@ const messageSchema = new Schema<IMessage>(
     content: { type: String, required: true },
     read: { type: Boolean, default: false },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 messageSchema.index({ senderId: 1, receiverId: 1, timestamp: -1 });

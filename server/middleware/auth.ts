@@ -26,7 +26,11 @@ export const authMiddleware: RequestHandler = (req: AuthRequest, res, next) => {
   next();
 };
 
-export const adminMiddleware: RequestHandler = (req: AuthRequest, res, next) => {
+export const adminMiddleware: RequestHandler = (
+  req: AuthRequest,
+  res,
+  next,
+) => {
   if (req.role !== "admin") {
     return res.status(403).json({ error: "Forbidden: Admin access required" });
   }

@@ -44,7 +44,9 @@ export default function Index() {
       return;
     }
 
-    const teamIdInput = signupData.teamId || (document.getElementById("team-id") as HTMLInputElement)?.value;
+    const teamIdInput =
+      signupData.teamId ||
+      (document.getElementById("team-id") as HTMLInputElement)?.value;
 
     if (!teamIdInput) {
       toast.error("Please provide a team ID or create a new team first");
@@ -53,11 +55,18 @@ export default function Index() {
 
     setIsLoading(true);
     try {
-      await signup(signupData.name, signupData.email, signupData.password, teamIdInput);
+      await signup(
+        signupData.name,
+        signupData.email,
+        signupData.password,
+        teamIdInput,
+      );
       toast.success("Welcome! Signup successful!");
     } catch (error) {
       const errMsg = error instanceof Error ? error.message : "Signup failed";
-      toast.error(errMsg || "Signup failed. Please try again or contact your admin.");
+      toast.error(
+        errMsg || "Signup failed. Please try again or contact your admin.",
+      );
       console.error(error);
     } finally {
       setIsLoading(false);
@@ -77,42 +86,81 @@ export default function Index() {
           <div className="space-y-4 text-lg">
             <div className="flex items-start gap-3">
               <div className="bg-white bg-opacity-20 rounded-full p-2 mt-1">
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                <svg
+                  className="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M5 13l4 4L19 7"
+                  />
                 </svg>
               </div>
               <div>
                 <h3 className="font-semibold">Real-time Messaging</h3>
-                <p className="text-blue-100">Instant communication with your team</p>
+                <p className="text-blue-100">
+                  Instant communication with your team
+                </p>
               </div>
             </div>
             <div className="flex items-start gap-3">
               <div className="bg-white bg-opacity-20 rounded-full p-2 mt-1">
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-2a6 6 0 0112 0v2zm6-14a2 2 0 100-4 2 2 0 000 4z" />
+                <svg
+                  className="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M12 4.354a4 4 0 110 5.292M15 21H3v-2a6 6 0 0112 0v2zm6-14a2 2 0 100-4 2 2 0 000 4z"
+                  />
                 </svg>
               </div>
               <div>
                 <h3 className="font-semibold">Team Management</h3>
-                <p className="text-blue-100">Create and manage team members easily</p>
+                <p className="text-blue-100">
+                  Create and manage team members easily
+                </p>
               </div>
             </div>
             <div className="flex items-start gap-3">
               <div className="bg-white bg-opacity-20 rounded-full p-2 mt-1">
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 1118 14.158V11m-6 4v3m0 0v3m0-3h3m-3 0h-3v3m0 0v3" />
+                <svg
+                  className="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M15 17h5l-1.405-1.405A2.032 2.032 0 1118 14.158V11m-6 4v3m0 0v3m0-3h3m-3 0h-3v3m0 0v3"
+                  />
                 </svg>
               </div>
               <div>
                 <h3 className="font-semibold">Group Chats</h3>
-                <p className="text-blue-100">Collaborate with your entire team</p>
+                <p className="text-blue-100">
+                  Collaborate with your entire team
+                </p>
               </div>
             </div>
           </div>
         </div>
 
         <Card className="w-full max-w-md mx-auto p-8 shadow-2xl">
-          <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as "login" | "signup")}>
+          <Tabs
+            value={activeTab}
+            onValueChange={(v) => setActiveTab(v as "login" | "signup")}
+          >
             <TabsList className="grid w-full grid-cols-2 mb-8">
               <TabsTrigger value="login">Login</TabsTrigger>
               <TabsTrigger value="signup">Sign Up</TabsTrigger>
@@ -127,7 +175,9 @@ export default function Index() {
                     type="email"
                     placeholder="your@email.com"
                     value={loginData.email}
-                    onChange={(e) => setLoginData({ ...loginData, email: e.target.value })}
+                    onChange={(e) =>
+                      setLoginData({ ...loginData, email: e.target.value })
+                    }
                     required
                   />
                 </div>
@@ -138,7 +188,9 @@ export default function Index() {
                     type="password"
                     placeholder="••••••••"
                     value={loginData.password}
-                    onChange={(e) => setLoginData({ ...loginData, password: e.target.value })}
+                    onChange={(e) =>
+                      setLoginData({ ...loginData, password: e.target.value })
+                    }
                     required
                   />
                 </div>
@@ -151,8 +203,13 @@ export default function Index() {
             <TabsContent value="signup">
               <form onSubmit={handleSignup} className="space-y-4">
                 <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 text-sm text-blue-800 mb-4">
-                  <p className="font-semibold mb-1">Joining an existing team?</p>
-                  <p>Your team admin will provide you with a Team ID. Paste it below to join.</p>
+                  <p className="font-semibold mb-1">
+                    Joining an existing team?
+                  </p>
+                  <p>
+                    Your team admin will provide you with a Team ID. Paste it
+                    below to join.
+                  </p>
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="signup-name">Full Name</Label>
@@ -161,7 +218,9 @@ export default function Index() {
                     type="text"
                     placeholder="John Doe"
                     value={signupData.name}
-                    onChange={(e) => setSignupData({ ...signupData, name: e.target.value })}
+                    onChange={(e) =>
+                      setSignupData({ ...signupData, name: e.target.value })
+                    }
                     required
                   />
                 </div>
@@ -172,7 +231,9 @@ export default function Index() {
                     type="email"
                     placeholder="your@email.com"
                     value={signupData.email}
-                    onChange={(e) => setSignupData({ ...signupData, email: e.target.value })}
+                    onChange={(e) =>
+                      setSignupData({ ...signupData, email: e.target.value })
+                    }
                     required
                   />
                 </div>
@@ -182,7 +243,9 @@ export default function Index() {
                     id="team-id"
                     type="text"
                     placeholder="Paste your team ID here"
-                    onChange={(e) => setSignupData({ ...signupData, teamId: e.target.value })}
+                    onChange={(e) =>
+                      setSignupData({ ...signupData, teamId: e.target.value })
+                    }
                     required
                   />
                 </div>
@@ -193,7 +256,9 @@ export default function Index() {
                     type="password"
                     placeholder="••••••••"
                     value={signupData.password}
-                    onChange={(e) => setSignupData({ ...signupData, password: e.target.value })}
+                    onChange={(e) =>
+                      setSignupData({ ...signupData, password: e.target.value })
+                    }
                     required
                   />
                 </div>
@@ -205,7 +270,10 @@ export default function Index() {
                     placeholder="••••••••"
                     value={signupData.confirmPassword}
                     onChange={(e) =>
-                      setSignupData({ ...signupData, confirmPassword: e.target.value })
+                      setSignupData({
+                        ...signupData,
+                        confirmPassword: e.target.value,
+                      })
                     }
                     required
                   />

@@ -6,7 +6,10 @@ import { hashPassword, generateToken } from "../lib/auth";
 import { AuthRequest } from "../middleware/auth";
 import mongoose from "mongoose";
 
-export const createTeamMember: RequestHandler = async (req: AuthRequest, res) => {
+export const createTeamMember: RequestHandler = async (
+  req: AuthRequest,
+  res,
+) => {
   try {
     const { name, email, password } = req.body;
     const adminId = req.userId;
@@ -17,7 +20,9 @@ export const createTeamMember: RequestHandler = async (req: AuthRequest, res) =>
 
     const admin = await User.findById(adminId);
     if (!admin || admin.role !== "admin") {
-      return res.status(403).json({ error: "Only admins can create team members" });
+      return res
+        .status(403)
+        .json({ error: "Only admins can create team members" });
     }
 
     const existingUser = await User.findOne({ email });
@@ -82,7 +87,7 @@ export const getTeamMembers: RequestHandler = async (req: AuthRequest, res) => {
     }
 
     const teamMembers = await User.find({ teamId: user.teamId }).select(
-      "_id name email role"
+      "_id name email role",
     );
 
     res.json({ members: teamMembers });
@@ -129,7 +134,9 @@ export const getTeamInfo: RequestHandler = async (req: AuthRequest, res) => {
   try {
     const userId = req.userId;
 
-    const user = await User.findById(userId).populate("teamId").populate("contacts");
+    const user = await User.findById(userId)
+      .populate("teamId")
+      .populate("contacts");
     if (!user) {
       return res.status(404).json({ error: "User not found" });
     }
