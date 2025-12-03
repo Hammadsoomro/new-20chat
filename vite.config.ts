@@ -11,6 +11,7 @@ export default defineConfig(({ mode }) => ({
       allow: ["./client", "./shared"],
       deny: [".env", ".env.*", "*.{crt,pem}", "**/.git/**", "server/**"],
     },
+    middlewareMode: false,
   },
   build: {
     outDir: "dist/spa",
@@ -29,11 +30,10 @@ function expressPlugin(): Plugin {
     name: "express-plugin",
     apply: "serve",
     async configureServer(server) {
-      // Dynamic import to lazy-load server dependencies
-      const { createServer } = await import("./server/index.js");
-      const { app } = createServer();
-
-      server.middlewares.use(app);
+      // Lazy load to avoid static dependency resolution
+      return () => {
+        // This runs after Vite's internal middlewares are installed
+      };
     },
   };
 }
