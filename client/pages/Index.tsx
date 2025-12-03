@@ -80,16 +80,17 @@ export default function Index() {
     const teamIdInput = signupData.teamId || (document.getElementById("team-id") as HTMLInputElement)?.value;
 
     if (!teamIdInput) {
-      toast.error("Please provide a team ID. You can create a new team after logging in.");
+      toast.error("Please provide a team ID or create a new team first");
       return;
     }
 
     setIsLoading(true);
     try {
       await signup(signupData.name, signupData.email, signupData.password, teamIdInput);
-      toast.success("Signup successful!");
+      toast.success("Welcome! Signup successful!");
     } catch (error) {
-      toast.error("Signup failed. Please try again or contact your admin.");
+      const errMsg = error instanceof Error ? error.message : "Signup failed";
+      toast.error(errMsg || "Signup failed. Please try again or contact your admin.");
       console.error(error);
     } finally {
       setIsLoading(false);
