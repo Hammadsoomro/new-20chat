@@ -29,7 +29,8 @@ export default function Index() {
       await login(loginData.email, loginData.password);
       toast.success("Login successful!");
     } catch (error) {
-      toast.error("Login failed. Please check your credentials.");
+      const errMsg = error instanceof Error ? error.message : "Login failed";
+      toast.error(errMsg);
       console.error(error);
     } finally {
       setIsLoading(false);
