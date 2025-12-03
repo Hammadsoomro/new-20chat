@@ -50,6 +50,7 @@ export default function Chat() {
   );
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [isLoading, setIsLoading] = useState(true);
+  const [notificationsEnabled, setNotificationsEnabled] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const filteredContacts = contacts.filter(
